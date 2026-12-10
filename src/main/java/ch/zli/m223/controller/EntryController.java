@@ -12,6 +12,8 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
+import ch.zli.m223.dto.EntryDto;
+import jakarta.validation.Valid;
 
 import org.eclipse.microprofile.openapi.annotations.Operation;
 import org.eclipse.microprofile.openapi.annotations.tags.Tag;
@@ -37,7 +39,14 @@ public class EntryController {
     @Produces(MediaType.APPLICATION_JSON)
     @Consumes(MediaType.APPLICATION_JSON)
     @Operation(summary = "Creates a new entry.", description = "Creates a new entry and returns the newly added entry.")
-    public Entry create(Entry entry) {
+
+    public Entry create(@Valid EntryDto entryDto) {
+
+        Entry entry = new Entry();
+
+        entry.setCheckIn(entryDto.getCheckIn());
+        entry.setCheckOut(entryDto.getCheckOut());
+
         return entryService.createEntry(entry);
     }
 
